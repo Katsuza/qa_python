@@ -25,12 +25,11 @@ class TestBooksCollector:
     # напиши свои тесты ниже
     # чтобы тесты были независимыми в каждом из них создавай отдельный экземпляр класса BooksCollector()
     @pytest.mark.parametrize('book_name', ['c', 'c'*20, 'c'*39, 'c'*40])
-    def test_add_new_book_names_length_between_zero_and_40_chars(self, book_name):
+    def test_add_new_book_names_length_between_one_and_40_chars(self, book_name):
         collector = BooksCollector()
         collector.add_new_book(book_name)
         
         assert book_name in collector.books_genre
-
 
     def test_add_new_book_name_more_than_40chars_failed(self):
         collector = BooksCollector()
@@ -101,3 +100,10 @@ class TestBooksCollector:
         books_for_children = collector.get_books_for_children()
 
         assert len(books_for_children) == 1 and 'Икнвизитор Эйзенхорн' in books_for_children
+    
+    def test_get_books_genre_returns_books_genre(self):
+        collector = BooksCollector()
+        collector.add_new_book('Икнвизитор Эйзенхорн')
+        collector.set_book_genre('Икнвизитор Эйзенхорн', 'Фантастика')
+
+        assert collector.get_books_genre() == {'Икнвизитор Эйзенхорн': 'Фантастика'}
